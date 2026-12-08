@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshGuardian | Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main id="loginView" class="login-screen">
+    <section class="login-card">
+      <div class="brand-mark">M<span>G</span></div>
+      <p class="eyebrow">MESHGUARDIAN CONTROL CENTRE</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Sign in to monitor the MeshGuardian system.</p>
+      <form id="loginForm">
+        <label for="email">Admin email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="meshguardian@gmail.com" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+      </form>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark small">M<span>G</span></span><span>MeshGuardian<small>ADMIN PORTAL</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="sideNav">
+        <button class="nav-item active" data-page="overview"><span>▦</span>Overview</button>
+        <button class="nav-item" data-page="users"><span>♙</span>Users & Wristbands</button>
+        <button class="nav-item" data-page="gateways"><span>⌁</span>Gateway Management</button>
+        <button class="nav-item" data-page="monitoring"><span>◎</span>Live Monitoring</button>
+        <button class="nav-item" data-page="alerts"><span>⚑</span>Emergency Alerts <b id="alertNavCount">0</b></button>
+        <button class="nav-item" data-page="volunteers"><span>♧</span>Volunteer Management</button>
+        <button class="nav-item" data-page="dispatch"><span>↗</span>Rescue & Dispatch</button>
+        <button class="nav-item" data-page="reports"><span>▤</span>Reports & System</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-chip"><div class="avatar">A</div><div><strong>MeshGuardian</strong><small>Administrator</small></div></div>
+        <a href="volunteer.html" class="logout-btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">Volunteer Portal ↗</a><button id="logoutBtn" class="logout-btn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">VIT · CROWD SAFETY SYSTEM</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="top-actions"><span class="system-pill"><i></i><span id="firebaseState">Checking Firebase</span></span><div class="top-avatar">MG</div></div>
+      </header>
+
+      <section id="overviewPage" class="page">
+        <div class="welcome-row"><div><h1>System overview</h1><p class="muted">Monitor people, devices, gateways and emergency response from one place.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="date-chip" id="todayLabel"></span><button class="primary-btn" id="runDemoBtn" type="button">＋ Create emergency alert</button></div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total users</span><b class="stat-icon">♙</b></div><strong id="totalUsers">—</strong><small>Registered people</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Wristbands</span><b class="stat-icon">⌁</b></div><strong id="totalDevices">—</strong><small>Registered devices</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Online wristbands</span><b class="stat-icon">◉</b></div><strong id="onlineDevices">—</strong><small>Based on telemetry</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Gateways</span><b class="stat-icon">⌖</b></div><strong id="totalGateways">—</strong><small><span id="onlineGateways">0</span> currently online</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Available volunteers</span><b class="stat-icon">♧</b></div><strong id="availableVolunteers">—</strong><small>Marked available</small></article>
+          <article class="stat-card alert-stat"><div class="stat-top"><span>Active emergencies</span><b class="stat-icon">!</b></div><strong id="activeAlerts">—</strong><small>Require attention</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h3>Gateway status</h3><p class="muted">LoRa network infrastructure</p></div><button class="text-btn" data-goto="gateways">View gateways →</button></div>
+            <div id="gatewaySummary" class="gateway-list"><div class="empty-state">Waiting for Firebase data…</div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h3>Emergency overview</h3><p class="muted">Latest active alerts</p></div><button class="text-btn" data-goto="alerts">View alerts →</button></div>
+            <div id="alertSummary" class="activity-list"><div class="empty-state">No alert data loaded.</div></div>
+          </section>
+        </div>
+
+        <section class="panel activity-panel">
+          <div class="panel-heading"><div><h3>Recent system activity</h3><p class="muted">Latest event records</p></div></div>
+          <div id="recentEvents" class="activity-list"><div class="empty-state">No event records yet.</div></div>
+        </section>
+        <p class="notice"><strong>Data note:</strong> Empty or unknown telemetry is shown as unavailable. Registered or assigned devices are not automatically treated as online.</p>
+      </section>
+
+
+
+      <section id="usersPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Users & Wristbands</h1><p class="muted">Register people and manage wristband assignments.</p></div><button class="primary-btn" id="addUserBtn">＋ Add user</button></div>
+        <div class="stat-grid compact-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total users</span></div><strong id="usersTotal">0</strong></article>
+          <article class="stat-card"><div class="stat-top"><span>Available wristbands</span></div><strong id="bandsAvailable">0</strong></article>
+          <article class="stat-card"><div class="stat-top"><span>Assigned wristbands</span></div><strong id="bandsAssigned">0</strong></article>
+        </div>
+        <section class="panel"><div class="panel-heading users-toolbar"><div><h3>Registered users</h3><p class="muted">Firebase user records</p></div><input id="userSearch" class="search-input" placeholder="Search users…" type="search"></div><div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Contact</th><th>Wristband</th><th>Zone</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div></section>
+        <section class="panel bands-panel"><div class="panel-heading"><div><h3>Wristband inventory</h3><p class="muted">Device registration and connection data</p></div><button class="secondary-btn" id="addBandBtn">＋ Register wristband</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Device ID</th><th>Assigned user</th><th>Zone</th><th>Connection</th><th>Battery</th><th>Action</th></tr></thead><tbody id="bandsBody"></tbody></table></div></section>
+      </section>
+
+      <section id="gatewaysPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Gateway Management</h1><p class="muted">Monitor the LoRa gateway infrastructure and packet activity.</p></div><button class="secondary-btn" id="refreshGatewayBtn">Refresh data</button></div>
+        <div id="gatewayCards" class="gateway-cards"></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Gateway details</h3><p class="muted">Status is based on Firebase gateway records.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Gateway</th><th>Type</th><th>Zone</th><th>Status</th><th>Last seen</th><th>Packets received</th><th>Forwarded</th></tr></thead><tbody id="gatewayBody"></tbody></table></div></section>
+      </section>
+
+      <section id="monitoringPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Live Monitoring</h1><p class="muted">Zone-level view of registered users and last-known wristband information.</p></div><span class="date-chip">Zone-based monitoring</span></div>
+        <div id="zoneCards" class="zone-grid"></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Wristband last-known status</h3><p class="muted">This is not GPS tracking. Zones come from stored assignment/telemetry data.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Wristband</th><th>User</th><th>Last-known zone</th><th>Last gateway</th><th>Last seen</th><th>Safety</th></tr></thead><tbody id="monitorBody"></tbody></table></div></section>
+      </section>
+
+      <section id="alertsPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Emergency Alerts</h1><p class="muted">Review SOS records received from the backend.</p></div><button class="secondary-btn" id="refreshAlertsBtn">Refresh</button></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Emergency records</h3><p class="muted">Emergency alerts received from the system appear here.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Alert ID</th><th>Source</th><th>User / Wristband</th><th>Zone</th><th>Received</th><th>Status</th><th>Action</th></tr></thead><tbody id="alertsBody"></tbody></table></div></section>
+      </section>
+
+      <section id="volunteersPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Volunteer Management</h1><p class="muted">Register, update and manage volunteer availability.</p></div><button class="primary-btn" id="addVolunteerBtn">＋ Add volunteer</button></div>
+        <div class="stat-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Total volunteers</span></div><strong id="volTotal">0</strong></article><article class="stat-card"><div class="stat-top"><span>Available</span></div><strong id="volAvailable">0</strong></article><article class="stat-card"><div class="stat-top"><span>Assigned</span></div><strong id="volAssigned">0</strong></article></div>
+        <section class="panel"><div class="panel-heading users-toolbar"><div><h3>Volunteer directory</h3><p class="muted">Initial records VOL_001 to VOL_004 are already in your database.</p></div><input id="volSearch" class="search-input" placeholder="Search volunteers…" type="search"></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Volunteer</th><th>Contact</th><th>Zone</th><th>Availability</th><th>Profile</th><th>Current task</th><th>Actions</th></tr></thead><tbody id="volunteersBody"></tbody></table></div></section>
+      </section>
+
+      <section id="dispatchPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Rescue & Dispatch</h1><p class="muted">Review volunteer recommendations and confirm assignments.</p></div><button class="secondary-btn" id="refreshDispatchBtn">Refresh</button></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Unassigned active emergencies</h3><p class="muted">Recommendations prefer available volunteers in the same zone.</p></div></div><div id="dispatchCandidates" class="dispatch-list"></div></section>
+        <section class="panel bands-panel"><div class="panel-heading"><div><h3>Dispatch history</h3><p class="muted">Assignment and rescue progress records.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Dispatch ID</th><th>Alert</th><th>Volunteer</th><th>Zone</th><th>Status</th><th>Update</th></tr></thead><tbody id="dispatchBody"></tbody></table></div></section>
+      </section>
+
+      <section id="reportsPage" class="page hidden">
+        <div class="welcome-row"><div><h1>Reports & System</h1><p class="muted">A live summary of stored operational records and technical health.</p></div><button class="secondary-btn" id="exportReportBtn">Export CSV</button></div>
+        <div class="stat-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Packet logs</span></div><strong id="reportPackets">0</strong></article><article class="stat-card"><div class="stat-top"><span>Emergency records</span></div><strong id="reportAlerts">0</strong></article><article class="stat-card"><div class="stat-top"><span>Dispatch records</span></div><strong id="reportDispatch">0</strong></article></div>
+        <div class="content-grid"><section class="panel"><div class="panel-heading"><div><h3>System health</h3><p class="muted">Values read from system_health.</p></div></div><div id="healthSummary" class="activity-list"></div></section><section class="panel"><div class="panel-heading"><div><h3>Record summary</h3><p class="muted">Current database branch counts.</p></div></div><div id="recordSummary" class="activity-list"></div></section></div>
+      </section>
+
+      <div id="recordModal" class="modal-backdrop hidden"><section class="modal-card"><div class="modal-heading"><div><p class="eyebrow" id="modalEyebrow">RECORD</p><h2 id="modalTitle">Add record</h2></div><button id="modalClose" class="modal-close">×</button></div><form id="recordForm" class="form-grid"></form><p class="modal-note" id="modalNote"></p></section></div>
+      <div id="toast" class="toast hidden" role="status"></div>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

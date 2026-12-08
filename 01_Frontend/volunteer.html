@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshGuardian | Volunteer Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/volunteer.css">
+</head>
+<body>
+  <main id="loginView" class="login-screen">
+    <section class="login-card">
+      <div class="brand-mark">M<span>G</span></div><p class="eyebrow">MESHGUARDIAN RESPONSE NETWORK</p>
+      <h1>Volunteer sign in</h1><p class="muted">Access your assigned rescue task and update its progress.</p>
+      <form id="loginForm">
+        <label for="volunteerId">Volunteer ID</label><input id="volunteerId" placeholder="Example: VOL_001" autocomplete="username" required>
+        <label for="volunteerPin">Access PIN</label><input id="volunteerPin" type="password" placeholder="Enter access PIN" autocomplete="current-password" required>
+        <p id="loginError" class="error" role="alert"></p><button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+      </form>
+    </section>
+  </main>
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark small">M<span>G</span></span><span>MeshGuardian<small>VOLUNTEER PORTAL</small></span></a><div class="top-actions"><span class="system-pill"><i></i><span id="firebaseState">Connecting</span></span><button id="logoutBtn" class="secondary-btn">Sign out</button></div></header>
+    <main class="main-area">
+      <section class="welcome-row"><div><p class="eyebrow">VIT · CROWD SAFETY SYSTEM</p><h1 id="welcomeName">Volunteer workspace</h1><p class="muted" id="volunteerMeta">Loading your profile…</p></div><span id="availabilityBadge" class="status-pill">—</span></section>
+      <section class="stat-grid"><article class="stat-card"><span>Volunteer ID</span><strong id="profileId">—</strong></article><article class="stat-card"><span>Assigned zone</span><strong id="profileZone">—</strong></article><article class="stat-card"><span>Task status</span><strong id="taskStatus">No task</strong></article></section>
+      <section class="panel" id="taskPanel"><div class="panel-heading"><div><h2>My assigned emergency</h2><p class="muted">Task details assigned by the MeshGuardian admin.</p></div><span id="taskBadge" class="status-pill">No active task</span></div><div id="taskContent" class="empty-state">You currently have no assigned emergency.</div><div id="taskActions" class="task-actions hidden"></div></section>
+      <section class="panel availability-panel"><div><h2>My availability</h2><p class="muted">Set your availability when you are not handling an active task.</p></div><div class="availability-controls"><span id="availabilityText">—</span><button id="availabilityBtn" class="secondary-btn">Change availability</button></div></section>
+      <section class="panel"><div class="panel-heading"><div><h2>Task activity</h2><p class="muted">Updates recorded in the shared Firebase database.</p></div></div><div id="activityList" class="activity-list"><div class="empty-state">No task activity yet.</div></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script><script src="js/volunteer-portal.js"></script>
+</body></html>

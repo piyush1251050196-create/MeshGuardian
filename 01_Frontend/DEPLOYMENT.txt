@@ -1,0 +1,20 @@
+MESHG UARDIAN INTEGRATED WEBSITE — LOCAL RUN GUIDE
+
+Website files:
+- index.html: public homepage and portal entry
+- admin.html: Admin Portal
+- volunteer.html: Volunteer Portal
+- user.html: User Portal
+- css/: portal stylesheets
+- js/: Firebase configuration and portal logic
+- assets/: local image assets
+
+Run:
+1. Extract the complete project ZIP.
+2. Start the backend using 06_Windows_Tools/START_BACKEND.bat if backend APIs are needed.
+3. Start the website using 06_Windows_Tools/START_FRONTEND.bat.
+4. Open http://127.0.0.1:8080.
+
+The integrated website includes the Home, Admin, Volunteer and User pages. The current sign-in flows and Firebase access behavior are inherited from the supplied project source. Review the package implementation-status document before treating any workflow as hardware-connected or production-secure.
+
+Do not publish private service-account credentials or enable public Firebase read/write rules.

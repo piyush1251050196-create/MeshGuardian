@@ -1,0 +1,606 @@
+{
+  "admin_portal_config": {
+    "dispatch_policy": {
+      "admin_confirmation_required": true,
+      "method": "ASSISTED",
+      "recommendation_preferences": [
+        "ACTIVE_PROFILE",
+        "AVAILABLE",
+        "SAME_ZONE_FIRST",
+        "CURRENT_ASSIGNMENT_MUST_BE_EMPTY"
+      ]
+    },
+    "portal_sections": {
+      "emergency_alerts": {
+        "enabled": true
+      },
+      "gateway_management": {
+        "enabled": true
+      },
+      "live_monitoring": {
+        "enabled": true
+      },
+      "overview": {
+        "enabled": true
+      },
+      "reports_and_system": {
+        "enabled": true
+      },
+      "rescue_and_dispatch": {
+        "enabled": true
+      },
+      "users_and_wristbands": {
+        "enabled": true
+      },
+      "volunteer_management": {
+        "enabled": true
+      }
+    },
+    "volunteer_setup": {
+      "initial_slots": 4,
+      "next_volunteer_number": 5,
+      "note": "VOL_001 to VOL_004 are blank placeholders. Fill them with real volunteer details in the Admin Portal. New volunteers should be created with new unique IDs; do not overwrite existing records."
+    }
+  },
+  "admin_portal_schema": {
+    "alert_status_values": [
+      "NEW",
+      "ACKNOWLEDGED",
+      "ASSIGNED",
+      "IN_PROGRESS",
+      "RESOLVED",
+      "CANCELLED"
+    ],
+    "dispatch_status_values": [
+      "ASSIGNED",
+      "ACCEPTED",
+      "EN_ROUTE",
+      "REACHED",
+      "RESOLVED",
+      "CANCELLED"
+    ],
+    "extension_note": "Future Admin Portal sections can introduce additional database branches as needed. Do not store UI code or passwords in this database JSON.",
+    "volunteer_status_values": {
+      "availability": [
+        "AVAILABLE",
+        "ASSIGNED",
+        "UNAVAILABLE",
+        "OFF_DUTY"
+      ],
+      "profile_status": [
+        "PENDING_DETAILS",
+        "ACTIVE",
+        "INACTIVE"
+      ]
+    }
+  },
+  "admins": {
+    "ADMIN_001": {
+      "account_status": "active",
+      "email": "meshguardian@gmail.com",
+      "name": "MeshGuardian",
+      "role": "admin"
+    }
+  },
+  "alerts": {
+    "ALERT_656BF8A279A6": {
+      "alert_status": "ASSIGNED",
+      "alert_type": "SOS",
+      "assigned_volunteer_id": "VOL_001",
+      "description": "Emergency packet received from wristband hardware.",
+      "dispatch_id": "DISPATCH_1796632572179",
+      "gateway_id": "G2",
+      "is_simulated": true,
+      "main_gateway_id": "G1",
+      "packet_id": "SIM_20261207080816185757",
+      "received_at": "2026-12-07T08:08:16.331008Z",
+      "sequence_number": 2,
+      "source": "SIMULATION",
+      "user_id": "USER_001",
+      "wristband_id": "W1",
+      "zone_id": "ZONE_A"
+    },
+    "ALERT_6F3FD2336BAF": {
+      "alert_status": "NEW",
+      "alert_type": "SOS",
+      "description": "Emergency packet received from wristband hardware.",
+      "gateway_id": "G2",
+      "is_simulated": true,
+      "main_gateway_id": "G1",
+      "packet_id": "SIM_20261207081642206318",
+      "received_at": "2026-12-07T08:16:42.335081Z",
+      "sequence_number": 2,
+      "source": "SIMULATION",
+      "user_id": "USER_001",
+      "wristband_id": "W1",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_ALERT_1796632498580": {
+      "alert_status": "ASSIGNED",
+      "alert_type": "SOS",
+      "assigned_volunteer_id": "VOL_002",
+      "description": "Simulated SOS from W1 for classroom workflow testing.",
+      "dispatch_id": "DISPATCH_1796632573363",
+      "gateway_id": "G2",
+      "is_simulated": true,
+      "main_gateway_id": "G1",
+      "received_at": "2026-12-07T08:34:58.580Z",
+      "sequence_number": 9001,
+      "simulation_label": "NOT A REAL HARDWARE PACKET",
+      "source": "SIMULATION",
+      "user_id": "USER_001",
+      "wristband_id": "W1",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_ALERT_SEED_001": {
+      "alert_status": "NEW",
+      "alert_type": "SOS",
+      "description": "Seeded simulated SOS for demonstrating admin assignment and volunteer task updates.",
+      "gateway_id": "G2",
+      "is_simulated": true,
+      "main_gateway_id": "G1",
+      "received_at": "2026-12-06T09:19:15Z",
+      "sequence_number": 9001,
+      "simulation_label": "NOT A REAL HARDWARE PACKET",
+      "source": "SIMULATION",
+      "user_id": "USER_001",
+      "wristband_id": "W1",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_USER_SOS_1796549400351": {
+      "alert_status": "NEW",
+      "alert_type": "SOS",
+      "created_by": "USER_PORTAL_DEMO",
+      "description": "User-initiated simulated SOS from User Portal.",
+      "is_simulated": true,
+      "received_at": "2026-12-06T09:30:00.351Z",
+      "simulation_label": "NOT A REAL HARDWARE PACKET",
+      "source": "SIMULATION",
+      "user_id": "USER_001",
+      "wristband_id": "W1",
+      "zone_id": "ZONE_A"
+    }
+  },
+  "devices": {
+    "W1": {
+      "assignment": {
+        "assigned_gateway_id": "G2",
+        "assigned_user_id": "USER_001",
+        "assigned_zone_id": "ZONE_A"
+      },
+      "device_status": "registered",
+      "device_type": "wristband",
+      "telemetry": {
+        "battery_percent": 89,
+        "connection_status": "ONLINE",
+        "last_gateway_id": "G2",
+        "last_known_zone_id": "ZONE_A",
+        "last_seen": "2026-12-07T08:16:42.335081Z",
+        "rssi_dbm": -84,
+        "safety_status": "HELP",
+        "snr_db": 8
+      }
+    },
+    "W2": {
+      "assignment": {
+        "assigned_gateway_id": "G3",
+        "assigned_user_id": "USER_002",
+        "assigned_zone_id": "ZONE_B"
+      },
+      "device_status": "registered",
+      "device_type": "wristband",
+      "telemetry": {
+        "connection_status": "NOT_SEEN",
+        "safety_status": "UNKNOWN"
+      }
+    }
+  },
+  "dispatch": {
+    "DISPATCH_1796632572179": {
+      "alert_id": "ALERT_656BF8A279A6",
+      "assigned_at": "2026-12-07T08:36:12.179Z",
+      "assigned_by": "ADMIN_001",
+      "assignment_method": "ADMIN_CONFIRMED_RECOMMENDATION",
+      "dispatch_status": "ASSIGNED",
+      "remarks": "",
+      "user_id": "USER_001",
+      "volunteer_id": "VOL_001",
+      "zone_id": "ZONE_A"
+    },
+    "DISPATCH_1796632573363": {
+      "alert_id": "SIM_ALERT_1796632498580",
+      "assigned_at": "2026-12-07T08:36:13.363Z",
+      "assigned_by": "ADMIN_001",
+      "assignment_method": "ADMIN_CONFIRMED_RECOMMENDATION",
+      "dispatch_status": "ASSIGNED",
+      "remarks": "",
+      "user_id": "USER_001",
+      "volunteer_id": "VOL_002",
+      "zone_id": "ZONE_A"
+    }
+  },
+  "events": {
+    "EVT_9E31D0964CB1": {
+      "description": "SOS received from W1 in ZONE_A",
+      "event_type": "EMERGENCY_RECEIVED",
+      "is_simulated": true,
+      "related_alert_id": "ALERT_656BF8A279A6",
+      "source": "SIMULATION",
+      "timestamp": "2026-12-07T08:08:16.331008Z"
+    },
+    "EVT_C09B22FA8EE9": {
+      "description": "SOS received from W1 in ZONE_A",
+      "event_type": "EMERGENCY_RECEIVED",
+      "is_simulated": true,
+      "related_alert_id": "ALERT_6F3FD2336BAF",
+      "source": "SIMULATION",
+      "timestamp": "2026-12-07T08:16:42.335081Z"
+    },
+    "SIM_EVENT_1796632498580": {
+      "description": "Simulated SOS created for USER_001 / W1 in ZONE_A (SIM_ALERT_1796632498580).",
+      "event_type": "SIMULATED_EMERGENCY_CREATED",
+      "is_simulated": true,
+      "related_alert_id": "SIM_ALERT_1796632498580",
+      "source": "SIMULATION",
+      "timestamp": "2026-12-07T08:34:58.580Z"
+    },
+    "SIM_EVENT_SEED_001": {
+      "description": "Seeded simulated SOS for USER_001 / W1 in ZONE_A. Use it to test volunteer assignment.",
+      "event_type": "SIMULATED_EMERGENCY_SEEDED",
+      "is_simulated": true,
+      "related_alert_id": "SIM_ALERT_SEED_001",
+      "source": "SIMULATION",
+      "timestamp": "2026-12-06T09:19:15Z"
+    }
+  },
+  "field_types": {
+    "battery_percent": "number | null",
+    "connection_status": "NOT_SEEN | ONLINE | OFFLINE",
+    "last_seen": "ISO 8601 string | null",
+    "packet_type": "TELEMETRY | EMERGENCY",
+    "packets_received": "integer",
+    "rssi_dbm": "number | null",
+    "safety_status": "SAFE | HELP | UNKNOWN",
+    "sequence_number": "integer",
+    "snr_db": "number | null"
+  },
+  "gateway_ingest": {
+    "G1": {
+      "description": "Main gateway ingestion point. Backend will write packets received from G1 here after validation.",
+      "last_packet": {
+        "battery_percent": 89,
+        "gateway_id": "G1",
+        "is_simulated": true,
+        "packet_id": "SIM_20261207081642206318",
+        "packet_type": "EMERGENCY",
+        "received_at": "2026-12-07T08:16:42.335081Z",
+        "rssi_dbm": -84,
+        "safety_status": "HELP",
+        "sender_gateway_id": "G2",
+        "sequence_number": 2,
+        "snr_db": 8,
+        "source": "SIMULATION",
+        "source_device_id": "W1",
+        "timestamp": "2026-12-07T08:16:42.206342Z",
+        "zone_id": "ZONE_A"
+      },
+      "last_received_at": "2026-12-07T08:16:42.335081Z",
+      "status": "RECEIVING",
+      "total_packets_received": 5,
+      "total_rejected_packets": 0,
+      "total_valid_packets": 5
+    }
+  },
+  "gateways": {
+    "G1": {
+      "assigned_zone_id": "CENTRAL",
+      "connection_status": "ONLINE",
+      "gateway_type": "MAIN",
+      "last_device_id": "W1",
+      "last_packet_id": "SIM_20261207081642206318",
+      "last_seen": "2026-12-07T08:16:42.335081Z",
+      "packets_delivered_to_backend": 2,
+      "packets_forwarded": 0,
+      "packets_received": 3,
+      "serial_connection_status": "NOT_TESTED",
+      "venue": "VIT"
+    },
+    "G2": {
+      "assigned_zone_id": "ZONE_A",
+      "connection_status": "ONLINE",
+      "gateway_type": "REMOTE",
+      "last_device_id": "W1",
+      "last_packet_id": "SIM_20261207081642206318",
+      "last_rssi_dbm": -84,
+      "last_seen": "2026-12-07T08:16:42.335081Z",
+      "last_snr_db": 8,
+      "packets_forwarded": 5,
+      "packets_received": 2,
+      "parent_gateway_id": "G1",
+      "venue": "VIT"
+    },
+    "G3": {
+      "assigned_zone_id": "ZONE_B",
+      "connection_status": "NOT_SEEN",
+      "gateway_type": "REMOTE",
+      "packets_forwarded": 0,
+      "packets_received": 0,
+      "parent_gateway_id": "G1",
+      "venue": "VIT"
+    }
+  },
+  "locations": {
+    "CENTRAL": {
+      "gateway_id": "G1",
+      "name": "Main Monitoring Area",
+      "venue": "VIT"
+    },
+    "ZONE_A": {
+      "gateway_id": "G2",
+      "name": "Location A",
+      "venue": "VIT"
+    },
+    "ZONE_B": {
+      "gateway_id": "G3",
+      "name": "Location B",
+      "venue": "VIT"
+    }
+  },
+  "packet_format": {
+    "description": "Suggested application-level JSON packet fields for the LoRa wristband-to-gateway-to-G1 data path. Confirm field names against the final ESP32 firmware before integration.",
+    "example_packets": [
+      {
+        "battery_percent": 85,
+        "gateway_id": "G1",
+        "is_demo": true,
+        "note": "Illustrative format only. Do not insert this example into live telemetry or packet_logs.",
+        "packet_id": "DEMO_PACKET_001",
+        "packet_type": "TELEMETRY",
+        "safety_status": "SAFE",
+        "sender_gateway_id": "G2",
+        "sequence_number": 1,
+        "source_device_id": "W1",
+        "timestamp": "2026-01-01T00:00:00Z",
+        "zone_id": "ZONE_A"
+      },
+      {
+        "battery_percent": 78,
+        "gateway_id": "G1",
+        "is_demo": true,
+        "note": "Illustrative emergency packet format only. Values are examples, not actual hardware readings.",
+        "packet_id": "DEMO_PACKET_002",
+        "packet_type": "EMERGENCY",
+        "safety_status": "HELP",
+        "sender_gateway_id": "G3",
+        "sequence_number": 1,
+        "source_device_id": "W2",
+        "timestamp": "2026-01-01T00:00:05Z",
+        "zone_id": "ZONE_B"
+      }
+    ],
+    "optional_fields": {
+      "battery_percent": "number: 0 to 100",
+      "gateway_id": "string: receiving gateway ID",
+      "latitude": "number or null; only if hardware provides GPS",
+      "longitude": "number or null; only if hardware provides GPS",
+      "rssi_dbm": "number",
+      "safety_status": "string: SAFE, HELP or UNKNOWN",
+      "snr_db": "number",
+      "zone_id": "string"
+    },
+    "required_fields": {
+      "packet_id": "string",
+      "packet_type": "string: TELEMETRY or EMERGENCY",
+      "sender_gateway_id": "string",
+      "sequence_number": "integer",
+      "source_device_id": "string",
+      "timestamp": "string: ISO 8601 UTC timestamp"
+    }
+  },
+  "packet_logs": {
+    "MG_FIREBASE_TEST_001": {
+      "battery_percent": 95,
+      "gateway_id": "G1",
+      "is_simulated": false,
+      "packet_id": "MG_FIREBASE_TEST_001",
+      "packet_type": "TELEMETRY",
+      "received_at": "2026-12-06T14:36:20.787583Z",
+      "rssi_dbm": -80,
+      "safety_status": "SAFE",
+      "sender_gateway_id": "G2",
+      "sequence_number": 9001,
+      "snr_db": 9,
+      "source": "API",
+      "source_device_id": "W1",
+      "timestamp": "2026-12-06T14:35:27Z",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_20261207080813859120": {
+      "battery_percent": 91,
+      "gateway_id": "G1",
+      "is_simulated": true,
+      "packet_id": "SIM_20261207080813859120",
+      "packet_type": "TELEMETRY",
+      "received_at": "2026-12-07T08:08:14.618910Z",
+      "rssi_dbm": -86,
+      "safety_status": "SAFE",
+      "sender_gateway_id": "G2",
+      "sequence_number": 1,
+      "snr_db": 7.5,
+      "source": "SIMULATION",
+      "source_device_id": "W1",
+      "timestamp": "2026-12-07T08:08:13.859141Z",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_20261207080816185757": {
+      "battery_percent": 89,
+      "gateway_id": "G1",
+      "is_simulated": true,
+      "packet_id": "SIM_20261207080816185757",
+      "packet_type": "EMERGENCY",
+      "received_at": "2026-12-07T08:08:16.331008Z",
+      "rssi_dbm": -84,
+      "safety_status": "HELP",
+      "sender_gateway_id": "G2",
+      "sequence_number": 2,
+      "snr_db": 8,
+      "source": "SIMULATION",
+      "source_device_id": "W1",
+      "timestamp": "2026-12-07T08:08:16.185779Z",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_20261207081639862560": {
+      "battery_percent": 91,
+      "gateway_id": "G1",
+      "is_simulated": true,
+      "packet_id": "SIM_20261207081639862560",
+      "packet_type": "TELEMETRY",
+      "received_at": "2026-12-07T08:16:40.727145Z",
+      "rssi_dbm": -86,
+      "safety_status": "SAFE",
+      "sender_gateway_id": "G2",
+      "sequence_number": 1,
+      "snr_db": 7.5,
+      "source": "SIMULATION",
+      "source_device_id": "W1",
+      "timestamp": "2026-12-07T08:16:39.862589Z",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_20261207081642206318": {
+      "battery_percent": 89,
+      "gateway_id": "G1",
+      "is_simulated": true,
+      "packet_id": "SIM_20261207081642206318",
+      "packet_type": "EMERGENCY",
+      "received_at": "2026-12-07T08:16:42.335081Z",
+      "rssi_dbm": -84,
+      "safety_status": "HELP",
+      "sender_gateway_id": "G2",
+      "sequence_number": 2,
+      "snr_db": 8,
+      "source": "SIMULATION",
+      "source_device_id": "W1",
+      "timestamp": "2026-12-07T08:16:42.206342Z",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_PKT_1796632498580": {
+      "gateway_id": "G2",
+      "is_simulated": true,
+      "main_gateway_id": "G1",
+      "packet_id": "SIM_PKT_1796632498580",
+      "packet_type": "EMERGENCY",
+      "payload_note": "Generated by Admin Portal demo control; no LoRa radio packet was received.",
+      "received_at": "2026-12-07T08:34:58.580Z",
+      "source": "SIMULATION",
+      "source_device_id": "W1",
+      "zone_id": "ZONE_A"
+    },
+    "SIM_PKT_SEED_001": {
+      "gateway_id": "G2",
+      "is_simulated": true,
+      "main_gateway_id": "G1",
+      "packet_id": "SIM_PKT_SEED_001",
+      "packet_type": "EMERGENCY",
+      "payload_note": "Seeded example only. No LoRa packet was received.",
+      "received_at": "2026-12-06T09:19:15Z",
+      "source": "SIMULATION",
+      "source_device_id": "W1",
+      "zone_id": "ZONE_A"
+    }
+  },
+  "project": {
+    "data_status": "CLASSROOM_DEMO_SEED_WITH_SIMULATED_ALERTS",
+    "database": "Firebase Realtime Database",
+    "project_name": "MeshGuardian",
+    "project_type": "Engineering Design and Innovation",
+    "venue": "VIT"
+  },
+  "setup_notes": {
+    "assignments": "W1 and W2 are initially assigned to the supplied users and planned zones. This assignment does not prove the wristbands have connected.",
+    "auth_uid_mapping": "Firebase Authentication UIDs are not supplied yet. Add each actual UID under access after creating the corresponding Firebase Authentication account. Do not use email addresses as UID keys.",
+    "demo_examples": "Only packet_format.example_packets contains illustrative sample packets. They are marked is_demo=true and must not be copied into live data branches.",
+    "live_telemetry": "Telemetry, RSSI, SNR, timestamps, GPS coordinates and packet logs are null/empty until received from actual hardware.",
+    "simulation_mode": "Records prefixed SIM_ or with source=SIMULATION are test data. They are not real LoRa packets, real emergencies, or proof of gateway connectivity.",
+    "volunteer_demo": "VOL_001 to VOL_004 are set ACTIVE and AVAILABLE for classroom workflow testing. Emergency contacts and skills remain blank because they were not supplied. Verify before real use."
+  },
+  "system_health": {
+    "backend": {
+      "last_update": "2026-12-07T08:16:42.335081Z",
+      "status": "RUNNING"
+    },
+    "firebase": {
+      "status": "CONFIGURED_PENDING_TEST"
+    },
+    "last_packet_received": "2026-12-07T08:16:42.335081Z"
+  },
+  "users": {
+    "USER_001": {
+      "account_status": "active",
+      "assigned_zone_id": "ZONE_A",
+      "contact": "7249544648",
+      "email": "ramjan.1251050282@vit.edu",
+      "emergency_contact": "7666436540",
+      "name": "Ramjan",
+      "role": "user",
+      "wristband_id": "W1"
+    },
+    "USER_002": {
+      "account_status": "active",
+      "assigned_zone_id": "ZONE_B",
+      "contact": "7666436540",
+      "email": "piyush.1251050196@vit.edu",
+      "emergency_contact": "7249544648",
+      "name": "Piyush",
+      "role": "user",
+      "wristband_id": "W2"
+    }
+  },
+  "volunteers": {
+    "VOL_001": {
+      "assigned_zone_id": "ZONE_A",
+      "availability": "ASSIGNED",
+      "contact": "9699800615",
+      "current_assignment_id": "DISPATCH_1796632572179",
+      "demo_profile": true,
+      "last_updated": "2026-12-06T09:19:15Z",
+      "name": "Manas",
+      "notes": "Classroom demo profile. Availability is pre-set to AVAILABLE for workflow testing. Emergency contact and skills were not provided; verify and complete these details before any real deployment.",
+      "profile_status": "ACTIVE",
+      "registered_at": "2026-12-06T09:19:15Z"
+    },
+    "VOL_002": {
+      "assigned_zone_id": "ZONE_A",
+      "availability": "ASSIGNED",
+      "contact": "7499889147",
+      "current_assignment_id": "DISPATCH_1796632573363",
+      "demo_profile": true,
+      "last_updated": "2026-12-06T09:19:15Z",
+      "name": "Akshay",
+      "notes": "Classroom demo profile. Availability is pre-set to AVAILABLE for workflow testing. Emergency contact and skills were not provided; verify and complete these details before any real deployment.",
+      "profile_status": "ACTIVE",
+      "registered_at": "2026-12-06T09:19:15Z"
+    },
+    "VOL_003": {
+      "assigned_zone_id": "ZONE_B",
+      "availability": "AVAILABLE",
+      "contact": "8180800856",
+      "demo_profile": true,
+      "last_updated": "2026-12-06T09:19:15Z",
+      "name": "Samarth",
+      "notes": "Classroom demo profile. Availability is pre-set to AVAILABLE for workflow testing. Emergency contact and skills were not provided; verify and complete these details before any real deployment.",
+      "profile_status": "ACTIVE",
+      "registered_at": "2026-12-06T09:19:15Z"
+    },
+    "VOL_004": {
+      "assigned_zone_id": "ZONE_B",
+      "availability": "AVAILABLE",
+      "contact": "8087609192",
+      "demo_profile": true,
+      "last_updated": "2026-12-06T09:19:15Z",
+      "name": "Sarthak",
+      "notes": "Classroom demo profile. Availability is pre-set to AVAILABLE for workflow testing. Emergency contact and skills were not provided; verify and complete these details before any real deployment.",
+      "profile_status": "ACTIVE",
+      "registered_at": "2026-12-06T09:19:15Z"
+    }
+  }
+}
